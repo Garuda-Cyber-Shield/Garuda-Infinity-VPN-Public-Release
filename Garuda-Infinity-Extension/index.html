@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0B1325" />
+    <meta name="theme-color" content="#121512" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Garuda Infinity" />
@@ -14,20 +14,119 @@
       name="description"
       content="Garuda Infinity — Interactive 3D Global VPN Dashboard & Browser Proxy Extension across 82+ countries by Garuda Cyber Shield."
     />
-    <title>Garuda Infinity — V1.0.0</title>
+    <title>Garuda Infinity</title>
     <link rel="icon" type="image/svg+xml" href="/garuda-favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-D4g31W__.js"></script>
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #121512;
+        color: #e2e8f0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      #garuda-boot-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        background: #121512;
+        box-sizing: border-box;
+      }
+      .garuda-boot-spinner {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 3px solid rgba(107, 192, 72, 0.22);
+        border-top-color: #6bc048;
+        animation: garudaSpin 0.85s linear infinite;
+        margin-bottom: 16px;
+      }
+      .garuda-boot-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #f8fafc;
+        margin: 0 0 6px;
+      }
+      .garuda-boot-msg {
+        font-size: 13px;
+        color: #94a3b8;
+        max-width: 320px;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .garuda-boot-btn {
+        margin-top: 16px;
+        padding: 11px 22px;
+        border-radius: 10px;
+        border: 0;
+        background: #22c55e;
+        color: #052e16;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        display: none;
+      }
+      @keyframes garudaSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BRsw2fB0.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DztOZ5ok.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="garuda-boot-shell">
+        <div id="garuda-boot-spinner" class="garuda-boot-spinner"></div>
+        <div id="garuda-boot-title" class="garuda-boot-title">Garuda Infinity</div>
+        <p id="garuda-boot-msg" class="garuda-boot-msg">Starting secure interface...</p>
+        <button id="garuda-boot-reload" class="garuda-boot-btn" type="button" onclick="window.location.reload()">
+          Reload App
+        </button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        window.__GARUDA_APP_MOUNTED = false;
+        function showBootFallback(title, message) {
+          if (window.__GARUDA_APP_MOUNTED) return;
+          var spinner = document.getElementById('garuda-boot-spinner');
+          var titleEl = document.getElementById('garuda-boot-title');
+          var msgEl = document.getElementById('garuda-boot-msg');
+          var btnEl = document.getElementById('garuda-boot-reload');
+          if (spinner) spinner.style.display = 'none';
+          if (titleEl && title) titleEl.textContent = title;
+          if (msgEl && message) msgEl.textContent = message;
+          if (btnEl) btnEl.style.display = 'inline-block';
+        }
+        window.addEventListener('error', function (ev) {
+          if (window.__GARUDA_APP_MOUNTED) return;
+          var detail = (ev && ev.message) ? String(ev.message) : 'Startup script failed to load.';
+          showBootFallback('Startup Recovery', detail + ' Tap Reload App or update Android System WebView.');
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (window.__GARUDA_APP_MOUNTED) return;
+          var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unexpected startup error.';
+          showBootFallback('Startup Recovery', reason + ' Tap Reload App to retry.');
+        });
+        setTimeout(function () {
+          if (!window.__GARUDA_APP_MOUNTED) {
+            showBootFallback(
+              'Interface Taking Too Long',
+              'Tap Reload App. If this keeps happening on Android, please update Android System WebView from Google Play Store.'
+            );
+          }
+        }, 9000);
+      })();
+    </script>
   </body>
 </html>
